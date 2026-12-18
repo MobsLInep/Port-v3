@@ -36,14 +36,14 @@
   position: absolute;
   left: 50%;
   translate: -50% 0;
-  width: 92vw;
-  max-width: 1400px;
+  width: 650vw;
+  max-width: 1700px;
   z-index: 2;
   pointer-events: none;
   opacity: 0.9;
 }
 .banner__oval--top {
-  top: calc(50% + 0.6px);
+  top: calc(50% + 1.10936px);
   transform: translateY(-100%);
   z-index: 2;
 }
@@ -54,8 +54,8 @@
 
 .banner__infobox {
   position: absolute;
-  left: 36px;
-  top: 110px;
+  left: max(36px, calc(50% - 42vw));
+  top: 200px;
   z-index: 3;
   display: flex;
   flex-direction: column;
@@ -151,8 +151,8 @@
 
 .banner__scroll {
   position: absolute;
-  right: 36px;
-  bottom: 40px;
+  right: max(36px, calc(50% - 42vw));
+  bottom: 200px;
   z-index: 3;
   display: flex;
   align-items: center;
@@ -181,8 +181,220 @@
 }
 
 @media (max-width: 768px) {
-  .banner__oval { width: 130vw; }
-  .banner__infobox { top: 90px; max-width: 200px; }
-  .banner__scroll-label { display: none; }
-  .banner__cross--b { transform: translate(-50%, calc(-50% + 60px)); }
+  /* Compact hero built as a floating white *card*: the two dedicated mobile masks (342x158 and
+     342x157) stack into one 342x315 panel inset from the screen edges, with
+     an elliptical window cut through onto the sky. Every other element —
+     infobox, progress bar, crosshair, flower framing — is derived from the
+     card box below, so the whole composition scales as one unit and stays
+     glued together at any phone width. */
+  .banner {
+    --card-x: 16px;
+    --card-y: clamp(58px, 10svh, 78px);
+    --card-w: calc(100vw - var(--card-x) * 2);
+    --card-h: calc(var(--card-w) * 315 / 342);
+    /* centre of the elliptical window, in banner coordinates: the hole is not
+       on the seam — it sits 36/315 of the panel below it (see the mask SVGs) */
+    --eye: calc(var(--card-y) + var(--card-h) * 194 / 315);
+
+    height: 100svh;
+    min-height: 600px;
+    /* keep the desktop sky: a blue field for the white card to float on */
+    background: linear-gradient(180deg, #7e9cb2 0%, #9fbac9 30%, #c2d6e2 62%, #eaf3f8 100%);
+  }
+
+  /* the clouds layer is the view *through* the window, so it is clipped to the
+     card box — outside the card the flat sky gradient reads as open air */
+  .banner__3d--clouds {
+    inset: auto auto auto var(--card-x);
+    top: var(--card-y);
+    width: var(--card-w);
+    height: var(--card-h);
+    background: linear-gradient(180deg, #6f93ab 0%, #8fb0c4 50%, #b9d2e0 100%);
+  }
+
+  /* the two masks are the card: full card width, stacked at the seam */
+  .banner__oval {
+    left: var(--card-x);
+    translate: none;
+    width: var(--card-w);
+    max-width: none;
+    opacity: 1;
+  }
+  .banner__oval--top {
+    top: var(--card-y);
+    transform: none;
+  }
+  .banner__oval--bot {
+    top: calc(var(--card-y) + var(--card-w) * 158 / 342);
+  }
+
+  /* The flower canvas spans the whole banner so nothing is cropped — an
+     --eye-centred canvas ends around 90% of the screen height and sliced the
+     lower leaves off at a hard horizontal line. The bloom is aimed at the
+     elliptical window with the model's own world position instead
+     (`flowerPos` in Scene3D.tsx), which costs no canvas area. */
+  .banner__3d:not(.banner__3d--clouds) {
+    inset: 0;
+  }
+
+  /* INFOBOX -> the single thin bar the mobile mask reserves at the card's top
+     (~90% of the card width, centred, with the date split off as a narrow
+     right-hand cell) */
+  .banner__infobox {
+    left: calc(var(--card-x) + var(--card-w) * 0.05);
+    top: calc(var(--card-y) + var(--card-w) * 0.047);
+    width: calc(var(--card-w) * 0.9);
+    max-width: none;
+    flex-direction: row;
+    align-items: stretch;
+  }
+  .banner__infobox-row--title {
+    flex: 1;
+    min-width: 0;
+    padding: 8px 12px;
+    border-right: none;
+  }
+  .banner__infobox-title {
+    font-size: 9px;
+    letter-spacing: 0.09em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .banner__infobox-icon {
+    display: none;
+  }
+  .banner__infobox-row--body {
+    border-top: 1px solid #8b8087;
+  }
+  .banner__infobox-date {
+    writing-mode: horizontal-tb;
+    transform: none;
+    border-right: none;
+    padding: 0 12px;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+  }
+  .banner__infobox-sub {
+    display: none;
+  }
+
+  /* progress bar tucks into the white strip below the window, inside the card */
+  .banner__progress {
+    top: calc(var(--card-y) + var(--card-h) * 0.9);
+    bottom: auto;
+    left: calc(var(--card-x) + var(--card-w) * 0.05);
+    z-index: 4;
+  }
+  .banner__progress-bar {
+    width: 56px;
+  }
+
+  /* crosshairs mark the centre of the window rather than of the screen */
+  .banner__cross--a {
+    top: var(--eye);
+    transform: translate(-50%, -50%);
+  }
+  .banner__cross--b {
+    top: var(--eye);
+    transform: translate(-50%, calc(-50% + 56px));
+  }
+
+  /* Scroll cue sits in the open sky under the card, centred. `z-index: auto`
+     is deliberate: it keeps the cue from opening a stacking context, so its two
+     children can be layered individually around the flower canvas (z2) — the
+     labelled box reads in front of the leaves, the arrow button behind them. */
+  .banner__scroll {
+    /* centred by stretching edge-to-edge and using the flex box's own
+       justify-content — NOT translateX(-50%). A transform creates a stacking
+       context even at `z-index: auto`, which would trap the children's z-index
+       inside the cue and sink the whole group under the flower canvas. */
+    left: 0;
+    right: 0;
+    transform: none;
+    justify-content: center;
+    bottom: clamp(28px, 6svh, 56px);
+    white-space: nowrap;
+    z-index: auto;
+  }
+  .banner__scroll-label {
+    height: 44px;
+    padding: 0 18px;
+    position: relative;
+    z-index: 3;
+    /* the label is plum on a plum leaf where it crosses the flower, so being in
+       front is not enough to read. A soft light halo carries the glyphs over the
+       petals without a filled plate, which would hide the model behind it. */
+    text-shadow: 0 0 6px rgba(240, 247, 251, 0.95), 0 0 2px rgba(240, 247, 251, 0.95);
+  }
+  .banner__scroll-btn {
+    width: 44px;
+    height: 44px;
+    position: relative;
+    z-index: 1;
+  }
+}
+
+/* ----- identity block: name (h1), role, CTAs ----- */
+.banner__intro {
+  position: absolute;
+  z-index: 5;
+  left: max(36px, calc(50% - 42vw));
+  bottom: 110px;
+  max-width: min(520px, 36vw);
+  color: #280822;
+}
+.banner__name {
+  margin: 0;
+  font-size: clamp(44px, 5.4vw, 92px);
+  line-height: 0.95;
+  font-weight: 400;
+}
+.banner__role {
+  margin: 14px 0 22px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: rgba(40, 8, 34, 0.78);
+}
+.banner__ctas { display: flex; flex-wrap: wrap; gap: 10px; }
+.banner__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 11px 20px;
+  border: 1px solid rgba(40, 8, 34, 0.55);
+  border-radius: 100px;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #280822;
+  background: rgba(246, 251, 255, 0.55);
+  backdrop-filter: blur(6px);
+  transition: background 0.3s var(--ease), color 0.3s var(--ease), transform 0.3s var(--ease);
+}
+.banner__cta:hover { transform: translateY(-2px); background: #fff; }
+.banner__cta--solid { background: #280822; color: #f6fbff; border-color: #280822; }
+.banner__cta--solid:hover { background: var(--pink); border-color: var(--pink); color: #fff; }
+
+@media (max-width: 768px) {
+  /* phones: the identity block sits in the open sky under the card, in front
+     of the flower's stems, with the same light halo the scroll cue uses */
+  .banner__intro {
+    left: 20px;
+    right: 20px;
+    top: calc(var(--card-y) + var(--card-h) + 22px);
+    bottom: auto;
+    max-width: none;
+    text-shadow: 0 0 3px rgba(240, 247, 251, 1), 0 0 10px rgba(240, 247, 251, 0.95),
+      0 0 18px rgba(240, 247, 251, 0.8);
+  }
+  .banner__role { color: #280822; font-weight: 500; }
+  .banner__cta { background: rgba(246, 251, 255, 0.85); }
+  .banner__cta--solid { background: #280822; }
+  .banner__cta { text-shadow: none; }
+  /* the CTAs replace the scroll cue on phones: they compete for the same sky */
+  .banner__scroll { display: none; }
+  .banner__name { font-size: clamp(40px, 12vw, 56px); }
+  .banner__role { margin: 10px 0 16px; font-size: 14px; max-width: 30ch; }
+  .banner__cta { padding: 10px 16px; font-size: 11px; }
 }

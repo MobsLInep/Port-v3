@@ -175,8 +175,20 @@
   .caps__grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 900px) {
-  .caps__title { font-size: 18vw; }
+  /* "Capabilities" is twelve characters of an ultra-condensed face: at 18vw it
+     sat at ~70% of the line and the glyphs were too small to separate. Filling
+     the measure makes each letter bigger and the word legible. */
+  .caps__title { font-size: 23vw; }
   .cap { min-height: 200px; }
+}
+@media (max-width: 768px) {
+  .caps { padding: 10vh 20px 12vh; }
+  .caps__head { margin-bottom: 5vh; }
+  .cap { min-height: 0; padding: 22px 20px 26px; }
+  .cap__row { margin-bottom: 16px; }
+  .cap__desc { margin-top: 0; }
+  .caps__stack { margin-top: 7vh; padding-top: 4vh; }
+  .caps__stack-label { margin-bottom: 20px; }
 }
 @media (max-width: 560px) {
   .caps__grid { grid-template-columns: 1fr; }

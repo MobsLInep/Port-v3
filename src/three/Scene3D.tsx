@@ -1,7 +1,34 @@
-import { Suspense, useMemo, useRef } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { useGLTF, Environment, Clouds, Cloud } from "@react-three/drei";
 import * as THREE from "three";
+
+/**
+ * Pause a canvas's render loop while it is scrolled out of view. The visuals are
+ * identical when on-screen; off-screen the GPU context simply stops drawing, so
+ * the two banner canvases and the footer canvas no longer burn 60fps each while
+ * the user reads the sections in between. `rootMargin` resumes rendering a little
+ * before the canvas enters the viewport so there is no visible pop-in.
+ */
+function useInView<T extends HTMLElement>() {
+  const ref = useRef<T>(null);
+  const [inView, setInView] = useState(true);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { rootMargin: "200px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return { ref, inView };
+}
+
+// Cap per-frame delta so a paused/resumed loop (or a dropped frame) advances
+// animations by a sane step instead of snapping forward by the whole gap.
+const clampDelta = (delta: number) => Math.min(delta, 1 / 30);
 
 useGLTF.preload("/assets/images/banner/Flower2.glb");
 useGLTF.preload("/assets/images/footer/compact_macintosh/scene.gltf");
@@ -48,8 +75,9 @@ function SpinningModel({ url, scale = 1, position = [0, 0, 0], rotationSpeed = 0
     return { model: clone, fit: 1 / maxDim };
   }, [scene, tint]);
 
-  useFrame((state, delta) => {
+  useFrame((state, rawDelta) => {
     if (!ref.current) return;
+    const delta = clampDelta(rawDelta);
     const px = state.pointer.x;
     const py = state.pointer.y;
     if (float) {
@@ -76,7 +104,7 @@ function SpinningModel({ url, scale = 1, position = [0, 0, 0], rotationSpeed = 0
 
   // `scale` now means "target height in world units" since the model is normalized.
   return (
-    <group ref={ref} position={position} scale={scale * fit} rotation={[0, 0, THREE.MathUtils.degToRad(-10)]}>
+    <group ref={ref} position={position} scale={scale * fit} rotation={[0, 0, THREE.MathUtils.degToRad(-7)]}>
       <primitive object={model} />
     </group>
   );
@@ -104,8 +132,8 @@ function CloudTile() {
 function DriftingClouds() {
   const a = useRef<THREE.Group>(null);
   const b = useRef<THREE.Group>(null);
-  useFrame((_, delta) => {
-    const v = delta * 0.4; // world units / sec the field drifts
+  useFrame((_, rawDelta) => {
+    const v = clampDelta(rawDelta) * 0.4; // world units / sec the field drifts
     for (const r of [a, b]) {
       if (!r.current) continue;
       r.current.position.x += v;
@@ -119,6 +147,7 @@ function DriftingClouds() {
       <group ref={a} position={[0, 0, 0]}>
         <CloudTile />
       </group>
+      
       <group ref={b} position={[-TILE, 0, 0]}>
         <CloudTile />
       </group>
@@ -132,13 +161,25 @@ type Scene3DProps = {
   variant: "flower" | "macintosh" | "clouds";
   /** show the HDR as the canvas background (used for the banner sky) */
   showBackground?: boolean;
+  /** shrink + recenter the flower so it sits contained inside the oval card on
+   *  phones, rather than the full-bleed desktop sculpture. */
+  compact?: boolean;
 };
 
-export default function Scene3D({ variant, showBackground = false }: Scene3DProps) {
+export default function Scene3D({ variant, showBackground = false, compact = false }: Scene3DProps) {
   const isFlower = variant === "flower";
   const isClouds = variant === "clouds";
+  const { ref, inView } = useInView<HTMLDivElement>();
+  // On phones the canvas covers the whole banner (Banner.css) so the leaves are
+  // never cropped. The banner's centre sits below the elliptical window, so the
+  // model is lifted to land the bloom inside it — this y is what aims the
+  // flower at the window, and must be retuned if --eye moves.
+  const flowerScale = compact ? 4.6 : 9.6;
+  const flowerPos: [number, number, number] = compact ? [0, -0.85, 0] : [0, -2.5, 0];
   return (
+    <div ref={ref} style={{ width: "100%", height: "100%" }}>
     <Canvas
+      frameloop={inView ? "always" : "never"}
       camera={{ position: [0, 3, 9], fov: 30 }}
       gl={{ alpha: true, antialias: true, toneMappingExposure: 1.1 }}
       dpr={[1, 2]}
@@ -155,9 +196,9 @@ export default function Scene3D({ variant, showBackground = false }: Scene3DProp
           <>
             <SpinningModel
               url="/assets/images/banner/Flower2.glb"
-              scale={9.6}
-              position={[0, -2, 0]}
-              rotationSpeed={0.4}
+              scale={flowerScale}
+              position={flowerPos}
+              rotationSpeed={0.2}
               tint="#9e5974"
               bob={0.45}
             />
@@ -180,5 +221,6 @@ export default function Scene3D({ variant, showBackground = false }: Scene3DProp
         )}
       </Suspense>
     </Canvas>
+    </div>
   );
 }

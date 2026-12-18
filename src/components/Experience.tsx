@@ -6,11 +6,13 @@ const TIMELINE = [
   {
     role: "Cybersecurity AI/ML Research Intern",
     org: "SwiftSafe · Hyderabad, India",
-    period: "Mar 2026 — May 2026",
+    period: "Mar 2026 — Dec 2026",
     icon: <Briefcase />,
     points: [
-      "Built an AI-agent orchestration platform (RLM layer) spanning the full RAG → LLM → Tooling pipeline for automated cybersecurity investigation.",
-      "Engineered dynamic tool selection and multi-step autonomous reasoning across browser automation, network analysis, reverse engineering, OCR, sandboxing and malware analysis.",
+      "Worked on an AI-agent orchestration platform (RLM layer) spanning the full RAG → LLM → Tooling pipeline for automated cybersecurity investigation.",
+      "Built dynamic tool selection, execution management and result aggregation so the LLM can reason autonomously over multiple steps across security-analysis modules.",
+      "Integrated 40+ platform tools (browser automation, network analysis, reverse engineering, OCR, sandboxed execution, malware and cloud analysis) into the agent's tool-calling layer.",
+      "Coordinated end-to-end pipeline integration with the RAG (ingestion, knowledge base) and LLM (fine-tuning, evaluation, inference) teams.",
     ],
   },
   {
@@ -19,8 +21,9 @@ const TIMELINE = [
     period: "Jun 2025 — Jul 2025",
     icon: <Briefcase />,
     points: [
-      "Built a RAG-based system (Python, FastAPI, Apache Superset, vector retrieval) enabling natural-language, automated dashboard generation.",
-      "Converted user queries into structured dashboard configs, cutting manual report-creation effort.",
+      "Integrated a RAG-based system (Python, FastAPI, Apache Superset, vector retrieval) enabling natural-language, automated dashboard generation.",
+      "Implemented backend and API logic converting user queries into structured dashboard configurations, reducing manual report creation.",
+      "Contributed to full-stack development, feature integration and platform stability.",
     ],
     cert: "/files/piramal-internship-certificate.pdf",
   },
@@ -29,7 +32,11 @@ const TIMELINE = [
     org: "IIIT Naya Raipur",
     period: "Aug 2024 — Present",
     icon: <GraduationCap />,
-    points: ["Current CGPA 9/10. Coursework and research across deep learning, RL, vision and generative AI."],
+    points: [
+      "CGPA 9/10.",
+      "Head of The Society of Coders since Sep 2026 (joined Jan 2025, senior team member from Aug 2025): hackathons, contests and workshops.",
+      "Placement Coordinator, Training & Placement Cell since Dec 2026 (junior coordinator from Jan 2026).",
+    ],
   },
 ];
 
@@ -54,8 +61,8 @@ const RECOGNITION = [
 
 const STATS = [
   { value: 9, decimals: 0, suffix: "/10", label: "Current CGPA" },
-  { value: 43.2, decimals: 1, suffix: "", label: "Diffusion FID" },
-  { value: 94.7, decimals: 1, suffix: "%", label: "Lesion IoU" },
+  { value: 2, decimals: 0, suffix: "", label: "Industry internships" },
+  { value: 35, decimals: 0, suffix: "+", label: "Open-source projects" },
   { value: 1, decimals: 0, suffix: "", label: "Patent granted" },
 ];
 
@@ -65,7 +72,7 @@ function useCountUp(target: number, decimals: number, run: boolean) {
     if (!run) return;
     let raf = 0;
     const start = performance.now();
-    const dur = 1400;
+    const dur = 900;
     const tick = (now: number) => {
       const p = Math.min((now - start) / dur, 1);
       const eased = 1 - Math.pow(1 - p, 3);
@@ -105,7 +112,7 @@ export default function Experience() {
           io.disconnect();
         }
       },
-      { threshold: 0.4 }
+      { threshold: 0.15 }
     );
     io.observe(node);
     return () => io.disconnect();
@@ -173,9 +180,20 @@ export default function Experience() {
       </div>
 
       <ul className="xp__extra" data-reveal>
-        <li><span>Core Member</span> The Society of Coders, IIIT-NR</li>
-        <li><span>Jr. Placement Coordinator</span> Training &amp; Placement Cell, IIIT-NR</li>
-        <li><span>Codeforces</span> Pupil rating</li>
+        <li>
+          <span>Hack-a-Sol 2026</span>
+          <a href="https://github.com/SidVaidya2005/Hack-a-Sol" target="_blank" rel="noreferrer">
+            Runner-up, Web3 track: Rado, zero-knowledge verified insurance claims ↗
+          </a>
+        </li>
+        <li>
+          <span>Codeforces</span>
+          <a href="https://codeforces.com/profile/lambda_doesntexist" target="_blank" rel="noreferrer">
+            Pupil, rated 1283 ↗
+          </a>
+        </li>
+        <li><span>Vice Head</span> Club De Theatre (CDT), IIIT-NR, 2025–26</li>
+        <li><span>Core Member</span> Shutterbug photography club, IIIT-NR, 2025–26</li>
       </ul>
     </section>
   );

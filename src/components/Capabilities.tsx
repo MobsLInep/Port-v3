@@ -1,24 +1,25 @@
 import type { ReactNode } from "react";
-import { Brain, Cpu, Eye, Sparkles, Waves, Database, Zap, Network } from "lucide-react";
+import { Brain, Eye, Waves, Database, Zap, Network, Shield, Smartphone } from "lucide-react";
 import "./Capabilities.css";
 
 type Cap = { t: string; d: string; icon: ReactNode };
 
 const CAPABILITIES: Cap[] = [
-  { t: "Deep Learning", d: "Architecting and training neural networks that learn rich representations from data.", icon: <Brain /> },
-  { t: "Reinforcement Learning", d: "Agents that learn control through reward — from custom Gym envs to DQN.", icon: <Cpu /> },
-  { t: "Computer Vision", d: "Perception systems for recognition, segmentation and visual reasoning.", icon: <Eye /> },
-  { t: "Generative AI", d: "Models that synthesize images, text and structured outputs with fidelity.", icon: <Sparkles /> },
-  { t: "Diffusion Models", d: "Mask-guided, conditioned diffusion for controllable generation.", icon: <Waves /> },
-  { t: "RAG", d: "Retrieval-augmented pipelines grounding LLMs in real knowledge bases.", icon: <Database /> },
-  { t: "LLM Fine-Tuning", d: "Adapting large language models for domain-specific reasoning.", icon: <Zap /> },
-  { t: "Agentic AI", d: "Orchestrating tools and multi-step autonomous reasoning loops.", icon: <Network /> },
+  { t: "Agentic AI & MCP", d: "Tool-calling agents, multi-step orchestration and generated MCP servers that expose real APIs to LLMs.", icon: <Network /> },
+  { t: "RAG & LLMs", d: "Retrieval pipelines, fine-tuning and evaluation that ground LLMs in real knowledge bases.", icon: <Database /> },
+  { t: "Generative AI & Diffusion", d: "Mask-guided, conditioned diffusion for controllable, measurable image generation.", icon: <Waves /> },
+  { t: "Deep & Reinforcement Learning", d: "PyTorch models and DQN agents trained in custom Gymnasium environments.", icon: <Brain /> },
+  { t: "Computer Vision & OCR", d: "OpenCV pipelines and on-device ML Kit OCR across five scripts.", icon: <Eye /> },
+  { t: "AI for Security", d: "Honeypots, malware and network analysis, sandboxed execution and threat intelligence.", icon: <Shield /> },
+  { t: "Realtime Systems", d: "Rust (Axum) backends, CRDT sync over Postgres and Redis, JWT/Argon2 auth.", icon: <Zap /> },
+  { t: "Apps & Full Stack", d: "React, Tauri desktop and Kotlin/Jetpack Compose Android apps, shipped end to end.", icon: <Smartphone /> },
 ];
 
 const STACK = [
-  "Python", "C++", "SQL", "JavaScript", "PyTorch", "TensorFlow", "Scikit-Learn",
-  "Gymnasium", "Hugging Face", "Pandas", "NumPy", "Git", "Linux", "Docker",
-  "FastAPI", "Apache Superset",
+  "Python", "PyTorch", "TensorFlow", "Hugging Face", "Scikit-Learn", "Gymnasium",
+  "OpenCV", "TypeScript", "Rust", "Axum", "Kotlin", "Jetpack Compose", "C++",
+  "React", "Tauri", "Node.js", "FastAPI", "GraphQL", "MCP", "PostgreSQL",
+  "Redis", "Vector DBs", "Docker", "Linux", "Git",
 ];
 
 function trackGlow(e: React.MouseEvent<HTMLElement>) {

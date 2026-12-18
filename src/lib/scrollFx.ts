@@ -20,15 +20,24 @@ function splitToLetters(el: HTMLElement): HTMLElement[] {
     node.childNodes.forEach((child) => {
       if (child.nodeType === Node.TEXT_NODE) {
         const text = child.textContent ?? "";
+        // chars are inline-block, so they must be grouped into nowrap .word
+        // spans — otherwise lines can break mid-word on narrow viewports
+        let word: HTMLElement | null = null;
         for (const ch of text) {
-          if (ch === " ") {
+          if (/\s/.test(ch)) {
+            word = null;
             into.appendChild(document.createTextNode(" "));
             continue;
+          }
+          if (!word) {
+            word = document.createElement("span");
+            word.className = "word";
+            into.appendChild(word);
           }
           const span = document.createElement("span");
           span.className = "char";
           span.textContent = ch;
-          into.appendChild(span);
+          word.appendChild(span);
           chars.push(span);
         }
       } else if (child.nodeName === "BR") {
@@ -70,9 +79,11 @@ export function initLetterReveals(scope: HTMLElement | Document = document) {
         stagger: 0.5,
         scrollTrigger: {
           trigger: el,
-          start: "top 88%",
-          end: "top 42%",
-          scrub: 0.6,
+          start: "top 98%",
+          // finish as soon as the whole heading is on screen, so nothing a
+          // visitor can fully see is ever left half-revealed
+          end: "bottom 95%",
+          scrub: 0.3,
         },
       }
     );

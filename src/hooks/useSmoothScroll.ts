@@ -5,14 +5,35 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
+/** The live Lenis instance, so anchor links can glide instead of jumping. */
+let current: Lenis | null = null;
+
 /**
- * Lenis-driven smooth scrolling, synced to GSAP's ScrollTrigger.
- * This replaces the original site's paid GSAP ScrollSmoother with the
- * free Lenis + ScrollTrigger combo for an equivalent buttery scroll.
+ * Smoothly scroll to an in-page target ("#about", an element, or 0 for top).
+ * Falls back to native smooth scrolling when Lenis is off (touch devices,
+ * reduced motion) and jumps instantly if the user asked for reduced motion.
+ */
+export function scrollToTarget(target: string | HTMLElement | number) {
+  const el = typeof target === "string" ? document.querySelector<HTMLElement>(target) : target;
+  if (el === null) return;
+  if (current) {
+    current.scrollTo(el, { duration: 1.4 });
+    return;
+  }
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const top = typeof el === "number" ? el : el.getBoundingClientRect().top + window.scrollY;
+  window.scrollTo({ top, behavior: reduce ? "auto" : "smooth" });
+}
+
+/**
+ * Lenis-driven smooth wheel scrolling, synced to GSAP's ScrollTrigger.
+ * Touch devices keep native scrolling, and users who prefer reduced motion
+ * get no smoothing at all.
  */
 export function useSmoothScroll(enabled: boolean) {
   useEffect(() => {
     if (!enabled) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const lenis = new Lenis({
       // a heavier, weighted glide: longer settle + low lerp gives momentum the
@@ -23,9 +44,10 @@ export function useSmoothScroll(enabled: boolean) {
       smoothWheel: true,
       wheelMultiplier: 0.9,
       touchMultiplier: 1.2,
-      syncTouch: true,
+      syncTouch: false,
     });
 
+    current = lenis;
     lenis.on("scroll", ScrollTrigger.update);
 
     const raf = (time: number) => {
@@ -37,6 +59,7 @@ export function useSmoothScroll(enabled: boolean) {
     return () => {
       gsap.ticker.remove(raf);
       lenis.destroy();
+      current = null;
     };
   }, [enabled]);
 }

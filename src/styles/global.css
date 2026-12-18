@@ -1,4 +1,4 @@
-/* ===== Fonts (real files pulled from source site) ===== */
+/* ===== Fonts ===== */
 @font-face {
   font-family: "thunder";
   src: url("/assets/fonts/Thunder-BlackLC.ttf") format("truetype");
@@ -81,7 +81,10 @@ html.lenis body {
   font-family: "thunder", sans-serif;
   text-transform: uppercase;
   line-height: 0.82;
-  letter-spacing: -0.01em;
+  /* Thunder-BlackLC is already an ultra-condensed cut with very tight
+     sidebearings; the extra negative tracking pushed narrow glyphs (I, L, T)
+     into their neighbours so words like CAPABILITIES read as CAPABLITES. */
+  letter-spacing: normal;
 }
 .font-editorial {
   font-family: "editorial", serif;
@@ -105,11 +108,13 @@ html.lenis body {
 body::after {
   content: "";
   position: fixed;
-  /* oversized so jumping the layer never exposes an edge */
-  top: -150%;
-  left: -150%;
-  width: 400%;
-  height: 400%;
+  /* oversized so jumping the layer never exposes an edge. Sized to the minimum
+     that still covers the viewport across every grain-shift offset (max ±21%),
+     keeping the fixed compositor layer ~4x smaller than a full 400% layer. */
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
   z-index: 9999;
   pointer-events: none;
   opacity: 0.6;
@@ -144,7 +149,12 @@ body::after {
   transform: translateY(40px);
 }
 
-/* per-letter reveal: each glyph is an independently transformable box */
+/* per-letter reveal: each glyph is an independently transformable box,
+   grouped into unbreakable words so text only wraps at spaces */
+.word {
+  display: inline-block;
+  white-space: nowrap;
+}
 .char {
   display: inline-block;
   will-change: transform, opacity, filter;
