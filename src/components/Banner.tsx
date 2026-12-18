@@ -51,7 +51,7 @@ export default function Banner({ ready }: { ready: boolean }) {
           <Globe className="banner__infobox-icon" />
         </div>
         <div className="banner__infobox-row banner__infobox-row--body">
-          <span className="banner__infobox-date">B.Tech &rsquo;28</span>
+          <span className="banner__infobox-date">B.Tech&rsquo;28</span>
           <span className="banner__infobox-sub">B.Tech Data Science &amp; AI /<br />IIIT Naya Raipur</span>
         </div>
       </div>
@@ -65,7 +65,6 @@ export default function Banner({ ready }: { ready: boolean }) {
             Résumé <span aria-hidden>↗</span>
           </a>
           <a className="banner__cta" href="mailto:shreyanshoct@gmail.com">Email</a>
-          <a className="banner__cta" href="https://github.com/MobsLInep" target="_blank" rel="noreferrer">GitHub</a>
         </div>
       </div>
 

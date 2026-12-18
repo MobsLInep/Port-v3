@@ -95,8 +95,9 @@
   place-items: center;
   padding: 6px 4px;
   border-right: 1px solid #8b8087;
-  font-size: 10px;
-  letter-spacing: 0.18em;
+  font-size: 9px;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
   text-transform: uppercase;
   color: #280822;
 }
@@ -336,17 +337,23 @@
 }
 
 /* ----- identity block: name (h1), role, CTAs ----- */
+/* Desktop: the block sits inside the white bottom mask. That mask is always
+   rendered 1700px wide (see .banner__oval), so it is 1700 * 361 / 1827 =
+   ~336px tall and starts at the vertical centre; the block's bottom edge is
+   pinned 24px above the mask's bottom edge, and it never starts left of the
+   mask's left edge on very wide screens. */
 .banner__intro {
   position: absolute;
   z-index: 5;
-  left: max(36px, calc(50% - 42vw));
-  bottom: 110px;
+  left: max(36px, calc(50% - 42vw), calc(50% - 850px + 56px));
+  top: calc(50% + 336px - 24px);
+  transform: translateY(-100%);
   max-width: min(520px, 36vw);
   color: #280822;
 }
 .banner__name {
   margin: 0;
-  font-size: clamp(44px, 5.4vw, 92px);
+  font-size: clamp(44px, 4.6vw, 80px);
   line-height: 0.95;
   font-weight: 400;
 }
@@ -383,6 +390,7 @@
     left: 20px;
     right: 20px;
     top: calc(var(--card-y) + var(--card-h) + 22px);
+    transform: none;
     bottom: auto;
     max-width: none;
     text-shadow: 0 0 3px rgba(240, 247, 251, 1), 0 0 10px rgba(240, 247, 251, 0.95),

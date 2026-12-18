@@ -2,10 +2,10 @@ import { useEffect, useRef, useState } from "react";
 import "./Loader.css";
 
 const sides = [
-  { src: "/assets/images/loader/side1.webp", cls: "--left2" },
-  { src: "/assets/images/loader/side2.webp", cls: "--left1" },
-  { src: "/assets/images/loader/side3.webp", cls: "--right1" },
-  { src: "/assets/images/loader/side4.webp", cls: "--right2" },
+  { src: "/assets/images/loader/side1.png", cls: "--left2" },
+  { src: "/assets/images/loader/side2.png", cls: "--left1" },
+  { src: "/assets/images/loader/side3.png", cls: "--right1" },
+  { src: "/assets/images/loader/side4.png", cls: "--right2" },
 ];
 
 export default function Loader({ onDone }: { onDone: () => void }) {
@@ -41,7 +41,7 @@ export default function Loader({ onDone }: { onDone: () => void }) {
 
   return (
     <div ref={rootRef} className={`loader ${phase === "done" ? "done" : ""}`}>
-      <div className="loader__logo">Shreyansh Samaddar — AI/ML Researcher &amp; Engineer</div>
+      <div className="loader__logo">Shreyansh Samaddar · AI/ML Researcher &amp; Engineer</div>
 
       <div className="loader__line" />
       <span className="loader__pct loader__pct--l">{progress}%</span>
@@ -58,9 +58,9 @@ export default function Loader({ onDone }: { onDone: () => void }) {
         ))}
 
         <div className="main__img">
-          <img src="/assets/images/loader/blur.webp" alt="" />
+          <img src="/assets/images/loader/blur.png" alt="" />
           <div style={{ clipPath: clip }}>
-            <img src="/assets/images/loader/main-image.webp" alt="" />
+            <img src="/assets/images/loader/main-image.png" alt="" />
           </div>
         </div>
 

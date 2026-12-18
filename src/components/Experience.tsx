@@ -6,31 +6,31 @@ const TIMELINE = [
   {
     role: "Cybersecurity AI/ML Research Intern",
     org: "SwiftSafe · Hyderabad, India",
-    period: "Mar 2026 — Dec 2026",
+    period: "Mar 2026 to Dec 2026",
     icon: <Briefcase />,
     points: [
-      "Worked on an AI-agent orchestration platform (RLM layer) spanning the full RAG → LLM → Tooling pipeline for automated cybersecurity investigation.",
-      "Built dynamic tool selection, execution management and result aggregation so the LLM can reason autonomously over multiple steps across security-analysis modules.",
-      "Integrated 40+ platform tools (browser automation, network analysis, reverse engineering, OCR, sandboxed execution, malware and cloud analysis) into the agent's tool-calling layer.",
-      "Coordinated end-to-end pipeline integration with the RAG (ingestion, knowledge base) and LLM (fine-tuning, evaluation, inference) teams.",
+      "Worked on an AI agent orchestration platform (RLM layer) spanning the full RAG → LLM → Tooling pipeline for automated cybersecurity investigation.",
+      "Built dynamic tool selection, execution management and result aggregation so the LLM can reason autonomously over multiple steps across security analysis modules.",
+      "Integrated 40+ platform tools (browser automation, network analysis, reverse engineering, OCR, sandboxed execution, malware and cloud analysis) into the agent's tool calling layer.",
+      "Coordinated end to end pipeline integration with the RAG (ingestion, knowledge base) and LLM (fine tuning, evaluation, inference) teams.",
     ],
   },
   {
     role: "Business Analysis & Data Analytics Intern",
     org: "Piramal Swasthya Management & Research Institute",
-    period: "Jun 2025 — Jul 2025",
+    period: "Jun 2025 to Jul 2025",
     icon: <Briefcase />,
     points: [
-      "Integrated a RAG-based system (Python, FastAPI, Apache Superset, vector retrieval) enabling natural-language, automated dashboard generation.",
+      "Integrated a RAG based system (Python, FastAPI, Apache Superset, vector retrieval) enabling natural language, automated dashboard generation.",
       "Implemented backend and API logic converting user queries into structured dashboard configurations, reducing manual report creation.",
-      "Contributed to full-stack development, feature integration and platform stability.",
+      "Contributed to full stack development, feature integration and platform stability.",
     ],
     cert: "/files/piramal-internship-certificate.pdf",
   },
   {
     role: "B.Tech, Data Science & Artificial Intelligence",
     org: "IIIT Naya Raipur",
-    period: "Aug 2024 — Present",
+    period: "Aug 2024 to Present",
     icon: <GraduationCap />,
     points: [
       "CGPA 9/10.",
@@ -44,7 +44,7 @@ const RECOGNITION = [
   {
     icon: <FileText />,
     tag: "Publication · ARES 2026",
-    title: "Intelligent Cybersecurity SSH Honeypot with ML-Based Attack Recognition",
+    title: "Intelligent Cybersecurity SSH Honeypot with ML Based Attack Recognition",
     sub: "Accepted at the 21st International Conference on Availability, Reliability and Security (SecIndustry Track).",
     href: "/files/ares-2026-ssh-honeypot.pdf",
     cta: "Read the paper",
@@ -52,8 +52,8 @@ const RECOGNITION = [
   {
     icon: <Award />,
     tag: "Indian Patent · Granted",
-    title: "Air-Pollution Monitoring via Quantum-Secured Encryption in IoT & Blockchain",
-    sub: "Patent No. 589285 · Granted 13 May 2026 · Co-Inventor.",
+    title: "Monitoring Air Pollution through Quantum Secured Encryption in IoT & Blockchain",
+    sub: "Patent No. 589285 · Granted 13 May 2026 · Co Inventor.",
     href: "/files/patent-589285.pdf",
     cta: "View certificate",
   },
@@ -62,7 +62,7 @@ const RECOGNITION = [
 const STATS = [
   { value: 9, decimals: 0, suffix: "/10", label: "Current CGPA" },
   { value: 2, decimals: 0, suffix: "", label: "Industry internships" },
-  { value: 35, decimals: 0, suffix: "+", label: "Open-source projects" },
+  { value: 35, decimals: 0, suffix: "+", label: "Open source projects" },
   { value: 1, decimals: 0, suffix: "", label: "Patent granted" },
 ];
 
@@ -181,9 +181,9 @@ export default function Experience() {
 
       <ul className="xp__extra" data-reveal>
         <li>
-          <span>Hack-a-Sol 2026</span>
+          <span>Hackathon Winner</span>
           <a href="https://github.com/SidVaidya2005/Hack-a-Sol" target="_blank" rel="noreferrer">
-            Runner-up, Web3 track: Rado, zero-knowledge verified insurance claims ↗
+            Hack a Sol 2026, Web3 track runner up: Rado, zero knowledge verified insurance claims ↗
           </a>
         </li>
         <li>
@@ -192,8 +192,8 @@ export default function Experience() {
             Pupil, rated 1283 ↗
           </a>
         </li>
-        <li><span>Vice Head</span> Club De Theatre (CDT), IIIT-NR, 2025–26</li>
-        <li><span>Core Member</span> Shutterbug photography club, IIIT-NR, 2025–26</li>
+        <li><span>Vice Head</span> Club De Theatre (CDT), IIIT NR, 2025/26</li>
+ <li><span>Core Member</span> Shutterbug photography club, IIIT NR, 2025/26</li>
       </ul>
     </section>
   );
