@@ -52,14 +52,16 @@ export default function Banner({ ready }: { ready: boolean }) {
         </div>
         <div className="banner__infobox-row banner__infobox-row--body">
           <span className="banner__infobox-date">B.Tech&rsquo;28</span>
-          <span className="banner__infobox-sub">B.Tech Data Science &amp; AI /<br />IIIT Naya Raipur</span>
+          <span className="banner__infobox-sub"><span>B.Tech Data Science &amp; AI /<br />IIIT Naya Raipur</span></span>
         </div>
       </div>
 
-      {/* identity + primary actions */}
+      {/* identity + primary actions. On desktop the wrapper is display:contents,
+          so the name (top left, above the infobox) and the actions (bottom right)
+          are positioned independently inside the white panel; on phones they
+          stack under the card. */}
       <div className="banner__intro">
         <h1 className="banner__name font-editorial">Shreyansh Samaddar</h1>
-        <p className="banner__role">I build AI agents, ML models and the systems around them.</p>
         <div className="banner__ctas">
           <a className="banner__cta banner__cta--solid" href="/files/shreyansh-samaddar-resume.pdf" target="_blank" rel="noreferrer">
             Résumé <span aria-hidden>↗</span>
@@ -74,10 +76,6 @@ export default function Banner({ ready }: { ready: boolean }) {
         <span className="banner__progress-dots">····</span>
       </div>
 
-      <div className="banner__scroll">
-        <span className="banner__scroll-label">Scroll down to explore</span>
-        <span className="banner__scroll-btn">↓</span>
-      </div>
     </section>
   );
 }

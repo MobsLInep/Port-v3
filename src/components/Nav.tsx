@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { scrollToTarget } from "../hooks/useSmoothScroll";
 import "./Nav.css";
 
@@ -31,8 +31,58 @@ function SectionLink({ href, label, n, onNavigate }: { href: string; label: stri
   );
 }
 
+/** The hero name's bottom edge (px from the viewport top) where the hand-off
+ *  to the nav starts and where it completes. */
+const HANDOFF_START = 96;
+const HANDOFF_END = 24;
+
+/**
+ * While the hero's big name is on screen the nav hides its own copy. As the
+ * hero name scrolls up under the nav it fades and blurs out while the nav
+ * name fades in from a blur, tied to scroll position so it reverses cleanly.
+ * Reduced-motion users get a plain crossfade.
+ */
+function useNameHandoff(brandRef: React.RefObject<HTMLElement>) {
+  useEffect(() => {
+    const brand = brandRef.current;
+    if (!brand) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let raf = 0;
+
+    const update = () => {
+      raf = 0;
+      const name = document.querySelector<HTMLElement>(".banner__name");
+      let p = 1;
+      if (name) {
+        const bottom = name.getBoundingClientRect().bottom;
+        p = Math.min(1, Math.max(0, (HANDOFF_START - bottom) / (HANDOFF_START - HANDOFF_END)));
+        name.style.opacity = String(1 - p);
+        name.style.filter = reduce || p === 0 ? "" : `blur(${(p * 6).toFixed(2)}px)`;
+      }
+      brand.style.opacity = String(p);
+      brand.style.filter = reduce || p === 1 ? "" : `blur(${((1 - p) * 6).toFixed(2)}px)`;
+      brand.style.transform = reduce || p === 1 ? "" : `translateY(${((1 - p) * 6).toFixed(2)}px)`;
+      brand.style.visibility = p === 0 ? "hidden" : "";
+    };
+    const schedule = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
+  }, [brandRef]);
+}
+
 export default function Nav() {
   const [open, setOpen] = useState(false);
+  const brandRef = useRef<HTMLDivElement>(null);
+  useNameHandoff(brandRef);
 
   // lock body scroll while the mobile menu overlay is open
   useEffect(() => {
@@ -44,7 +94,7 @@ export default function Nav() {
 
   return (
     <header className={`nav${open ? " nav--open" : ""}`}>
-      <div className="nav__brand">
+      <div className="nav__brand" ref={brandRef}>
         <span className="nav__brand-name">Shreyansh</span>
         <span className="nav__brand-name nav__brand-name--last">Samaddar</span>
       </div>

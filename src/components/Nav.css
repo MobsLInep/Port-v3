@@ -16,6 +16,15 @@
   display: flex;
   align-items: center;
   gap: 6px;
+  /* opacity/blur are driven by scroll (useNameHandoff in Nav.tsx) */
+  will-change: opacity, filter, transform;
+}
+/* the open mobile menu always shows the name */
+.nav--open .nav__brand {
+  opacity: 1 !important;
+  filter: none !important;
+  transform: none !important;
+  visibility: visible !important;
 }
 .nav__brand img {
   height: 16px;
